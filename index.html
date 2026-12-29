@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101114'/%3E%3Cpath d='M6 6h20v5H12v4h12v5H12v6H6z' fill='%23f05188'/%3E%3C/svg%3E">
+  <title>NEON GENESIS — Character Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="editor-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Genesis home"><span class="brand-mark">N<span>G</span></span><span class="brand-copy">NEON<br><b>GENESIS</b></span></a>
+      <div class="top-center"><span class="eyebrow">PERSONAL IDENTITY SYSTEM</span><span class="top-divider"></span><span class="session-id">NIGHT CITY · 2077</span></div>
+      <div class="top-actions"><span class="autosave"><i></i> AUTO-SAVED</span><button class="icon-button" id="soundButton" aria-label="Toggle ambient sound" title="Toggle ambient sound">♪</button><button class="exit-button" id="exportButton">EXPORT ID <span>↗</span></button></div>
+    </header>
+
+    <section class="workspace">
+      <aside class="left-panel">
+        <div class="panel-heading"><div><span class="eyebrow">01 / IDENTITY</span><h1>MAKE YOUR<br><em>MARK.</em></h1></div><div class="step-ring">01<span>/ 04</span></div></div>
+        <div class="progress-line"><span></span></div>
+        <div class="section-label"><span>CHARACTER BUILD</span><span class="muted">01—04</span></div>
+        <nav class="category-list" aria-label="Character customization categories">
+          <button class="category active" data-tab="face"><span class="cat-icon">◉</span><span><b>Face & skin</b><small>Shape · tone · detail</small></span><span class="cat-arrow">↗</span></button>
+          <button class="category" data-tab="hair"><span class="cat-icon">⌁</span><span><b>Hair</b><small>Cut · color · finish</small></span><span class="cat-arrow">↗</span></button>
+          <button class="category" data-tab="eyes"><span class="cat-icon">◎</span><span><b>Eyes</b><small>Shape · iris · optics</small></span><span class="cat-arrow">↗</span></button>
+          <button class="category" data-tab="cyberware"><span class="cat-icon">⌬</span><span><b>Cyberware</b><small>Chrome · implants</small></span><span class="cat-arrow">↗</span></button>
+          <button class="category" data-tab="style"><span class="cat-icon">◈</span><span><b>Style</b><small>Makeup · markings</small></span><span class="cat-arrow">↗</span></button>
+        </nav>
+        <div class="divider"></div>
+        <div class="identity-fields">
+          <label for="characterName" class="field-title">YOUR HANDLE <span>✎</span></label>
+          <div class="name-wrap"><input id="characterName" maxlength="18" value="V" autocomplete="off"><span class="name-counter">1 / 18</span></div>
+          <div class="pronoun-label">PRESENTATION</div>
+          <div class="segmented" id="presentation"><button class="selected" data-presentation="feminine">FEM</button><button data-presentation="masculine">MASC</button><button data-presentation="androgynous">ANDRO</button></div>
+        </div>
+        <div class="left-bottom"><span class="tiny-chip">BIOCHIP READY</span><span class="tiny-note">YOUR BODY. YOUR RULES.</span></div>
+      </aside>
+
+      <section class="portrait-stage" aria-label="Live character preview">
+        <div class="stage-top"><span><i class="live-dot"></i> LIVE PREVIEW</span><span class="stage-coords">NC / WATSON <b>·</b> 23:47:08</span></div>
+        <div class="stage-grid"></div>
+        <div class="scanline"></div>
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="stage-glow glow-pink"></div><div class="stage-glow glow-blue"></div>
+        <div class="portrait-wrap" id="portraitWrap">
+          <svg id="character" class="character-art" viewBox="0 0 640 860" role="img" aria-label="Your character portrait" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f3c7a8"/><stop offset=".48" stop-color="#d99a7c"/><stop offset="1" stop-color="#a96857"/></linearGradient>
+              <linearGradient id="faceShade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8d5148" stop-opacity=".6"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#f8d7b6" stop-opacity=".08"/><stop offset="1" stop-color="#71433e" stop-opacity=".72"/></linearGradient>
+              <linearGradient id="neck" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c98770"/><stop offset=".55" stop-color="#e3ae90"/><stop offset="1" stop-color="#a56558"/></linearGradient>
+              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15222a"/><stop offset=".44" stop-color="#29363c"/><stop offset=".72" stop-color="#10171e"/><stop offset="1" stop-color="#465157"/></linearGradient>
+              <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28353a"/><stop offset=".48" stop-color="#11191f"/><stop offset="1" stop-color="#080c10"/></linearGradient>
+              <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a6d9cd"/><stop offset=".5" stop-color="#418c83"/><stop offset="1" stop-color="#183b3a"/></linearGradient>
+              <radialGradient id="bgVignette"><stop offset=".1" stop-color="#333138" stop-opacity=".1"/><stop offset="1" stop-color="#070a0e" stop-opacity=".72"/></radialGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="17"/></filter>
+              <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values=".45 0 0 0 .2 .45 0 0 0 .2 .45 0 0 0 .2 0 0 0 .11 0"/></filter>
+              <clipPath id="faceClip"><path d="M211 253Q211 166 321 166Q430 166 432 254L423 358Q418 438 362 480Q340 498 320 499Q296 499 276 481Q221 436 218 359Z"/></clipPath>
+            </defs>
+            <path fill="#14171c" d="M0 0h640v860H0z"/><ellipse cx="322" cy="407" rx="254" ry="350" fill="#3b2a34" opacity=".55" filter="url(#soft)"/>
+            <path fill="url(#bgVignette)" d="M0 0h640v860H0z"/>
+            <!-- shoulders and tailored jacket -->
+            <path d="M175 583Q218 547 262 534L319 552L376 533Q428 548 470 583Q528 638 555 860H85Q109 655 175 583Z" fill="url(#jacket)"/>
+            <path d="M262 535L319 555L377 533L411 584L358 683L320 623L281 681L228 583Z" fill="#354148"/>
+            <path d="M261 535L319 555L282 678L241 615L229 582Z" fill="#192127"/><path d="M378 535L319 555L358 678L405 613L411 583Z" fill="#10171d"/>
+            <path d="M320 624L354 688L320 860L286 688Z" fill="#0a1014"/><path d="M317 629L306 694L319 714L333 691Z" fill="#ef4d86" opacity=".9"/>
+            <path d="M320 715V857" stroke="#fa6197" stroke-width="2" opacity=".8"/><path d="M142 654L220 636M496 655L417 637" stroke="#7c8990" opacity=".5"/>
+            <path d="M111 779L226 788M528 778L414 788" stroke="#26343b" stroke-width="3"/>
+            <!-- neck -->
+            <path d="M271 435L269 556Q319 601 371 555L364 434Z" fill="url(#neck)"/>
+            <path d="M270 467Q319 515 366 467L365 530Q321 568 270 530Z" fill="#a96b5d" opacity=".36"/>
+            <!-- ears -->
+            <path d="M218 304Q183 276 185 330Q187 374 224 380Z" fill="url(#skin)"/><path d="M424 303Q460 276 457 330Q455 374 419 380Z" fill="url(#skin)"/>
+            <path d="M215 320Q196 312 202 347Q204 361 217 362M427 320Q446 312 440 347Q438 361 425 362" fill="none" stroke="#9c5e51" stroke-width="5" opacity=".7"/>
+            <!-- face -->
+            <path id="visibleFace" d="M211 253Q211 166 321 166Q430 166 432 254L423 358Q418 438 362 480Q340 498 320 499Q296 498 276 481Q221 436 218 359Z" fill="url(#skin)"/>
+            <path d="M211 253Q211 166 321 166Q430 166 432 254L423 358Q418 438 362 480Q340 498 320 499Q296 498 276 481Q221 436 218 359Z" fill="url(#faceShade)"/>
+            <g clip-path="url(#faceClip)">
+              <ellipse cx="258" cy="372" rx="27" ry="55" fill="#e58b79" opacity=".15"/><ellipse cx="383" cy="372" rx="27" ry="55" fill="#ef8d77" opacity=".2"/>
+              <path d="M197 272Q265 285 287 250" fill="none" stroke="#fff0d6" stroke-width="13" opacity=".11"/>
+              <path d="M394 412Q409 367 396 337" fill="none" stroke="#693e3b" stroke-width="9" opacity=".12"/>
+            </g>
+            <!-- brows -->
+            <path d="M238 305Q263 286 295 302" fill="none" stroke="#382a29" stroke-width="9" stroke-linecap="round"/><path d="M347 301Q380 285 406 305" fill="none" stroke="#382a29" stroke-width="9" stroke-linecap="round"/>
+            <!-- eye sockets and eyes -->
+            <path d="M235 330Q262 308 296 329Q268 354 238 340Z" fill="#764a46" opacity=".45"/><path d="M344 328Q377 307 410 330L407 340Q376 355 348 341Z" fill="#754b48" opacity=".4"/>
+            <path class="eye-shape" d="M238 330Q265 312 294 330Q269 349 240 339Z" fill="#f2e7d8"/><path class="eye-shape" d="M348 330Q378 312 406 330Q381 349 350 339Z" fill="#f2e7d8"/>
+            <ellipse class="iris" cx="269" cy="331" rx="10" ry="11" fill="url(#iris)"/><ellipse class="iris" cx="378" cy="331" rx="10" ry="11" fill="url(#iris)"/>
+            <ellipse cx="269" cy="332" rx="4.3" ry="7" fill="#101a1c"/><ellipse cx="378" cy="332" rx="4.3" ry="7" fill="#101a1c"/><circle cx="272" cy="328" r="3" fill="#fff"/><circle cx="381" cy="328" r="3" fill="#fff"/>
+            <path d="M237 329Q264 307 296 328M348 328Q378 307 408 329" fill="none" stroke="#352829" stroke-width="4" stroke-linecap="round"/>
+            <!-- nose -->
+            <path d="M317 329Q313 377 300 401Q300 412 321 415Q338 415 343 406" fill="none" stroke="#a86658" stroke-width="4" opacity=".72"/><path d="M301 406Q309 414 319 408" fill="none" stroke="#f3c1a0" stroke-width="3" opacity=".7"/><ellipse cx="310" cy="407" rx="6" ry="3" fill="#874f48" opacity=".44"/><ellipse cx="336" cy="407" rx="6" ry="3" fill="#874f48" opacity=".44"/>
+            <!-- lips -->
+            <path d="M291 439Q306 429 320 436Q337 428 352 439Q338 455 321 454Q303 454 291 439Z" fill="#9d5556"/><path d="M293 439Q307 433 320 439Q337 433 350 439Q337 443 321 442Q307 443 293 439Z" fill="#e7a08e"/><path d="M304 449Q321 454 339 448" fill="none" stroke="#773e44" stroke-width="2" opacity=".7"/>
+            <path d="M278 464Q319 478 361 462" fill="none" stroke="#b67867" stroke-width="2" opacity=".35"/>
+            <!-- hair base and silhouette -->
+            <path class="hair-back" d="M200 336Q166 249 197 164Q223 89 315 82Q414 72 456 155Q492 228 438 341L424 285Q425 216 389 177Q348 222 287 224Q258 224 225 212Q237 272 220 315Z" fill="url(#hair)"/>
+            <path class="hair-front" d="M196 239Q184 166 220 117Q259 67 326 80Q391 66 431 119Q464 164 440 239Q420 203 399 188Q364 217 323 219Q269 221 221 197L216 264Z" fill="url(#hair)"/>
+            <path d="M228 184Q268 101 331 94M256 204Q321 117 383 112M348 201Q391 143 414 145" fill="none" stroke="#829097" stroke-width="7" opacity=".23" stroke-linecap="round"/>
+            <path d="M208 229Q198 165 236 126" fill="none" stroke="#ef4f88" stroke-width="4" opacity=".85"/>
+            <path d="M207 249Q204 198 220 170" fill="none" stroke="#87d3db" stroke-width="2" opacity=".8"/>
+            <!-- collar hardware -->
+            <circle cx="253" cy="567" r="6" fill="#f15488"/><circle cx="388" cy="567" r="6" fill="#f15488"/>
+            <g class="cyberware" id="cyberMark"><path d="M401 315L425 325L421 355L404 366L397 348Z" fill="#15242b" stroke="#a7dfe1" stroke-width="2"/><path d="M407 326L419 332M405 337L418 343M404 348L416 353" stroke="#ee4e88" stroke-width="2"/><circle cx="414" cy="319" r="3" fill="#8ce5e6"/></g>
+            <g class="face-mark" id="faceMark"><path d="M391 375l17 11-7 9 10 8" fill="none" stroke="#f64c85" stroke-width="3"/><circle cx="405" cy="384" r="2" fill="#fff"/></g>
+            <g opacity=".22"><path d="M0 0h640v860H0z" filter="url(#grain)"/></g>
+          </svg>
+        </div>
+        <div class="stage-caption"><span class="cap-label">SUBJECT / <b id="previewName">V</b></span><span class="cap-divider"></span><span class="cap-label">GENOME <b>99.7%</b></span></div>
+        <div class="portrait-controls"><button id="rotateButton" title="Rotate character">⟳</button><button id="zoomButton" title="Toggle close-up">⌕</button><span>DRAG TO ROTATE</span></div>
+        <div class="side-readout readout-left"><span>SKIN</span><i></i><b id="skinReadout">02</b></div><div class="side-readout readout-right"><span>OPTICS</span><i></i><b id="eyeReadout">01</b></div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="right-head"><div><span class="eyebrow">CUSTOMIZE / <b id="tabNumber">01</b></span><h2 id="tabTitle">FACE <em>& SKIN</em></h2></div><button class="reset-button" id="resetButton" title="Reset current category">↺</button></div>
+        <div class="tab-content" id="tabContent"></div>
+        <div class="right-footer"><div class="footer-meta"><span>EDITION 2.077.11</span><span>BUILD <b id="buildNumber">0001</b></span></div><button class="next-button" id="nextButton">CONTINUE <span>→</span></button></div>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><span>© 2077 ARASAKA IDENTITY LABS <b>·</b> ALL RIGHTS RESERVED</span><span class="footer-center"><span class="keycap">ESC</span> EXIT <span class="keycap">?</span> HELP</span><span class="footer-right">NIGHT CITY <i>◈</i> ALWAYS WATCHING</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="exportDialog" class="export-dialog"><button class="dialog-close" id="closeDialog">×</button><span class="eyebrow">IDENTITY FILE / COMPLETE</span><h2>YOU LOOK<br><em>LIKE TROUBLE.</em></h2><div class="id-card"><div class="id-thumb" id="idThumb"></div><div><span class="eyebrow">NIGHT CITY CITIZEN</span><h3 id="idName">V</h3><span class="id-serial">NC-2077-00001</span></div><span class="id-chip">NG<br>77</span></div><p>Your build has been saved locally. Export your citizen profile and take your identity anywhere.</p><button id="downloadButton" class="next-button">DOWNLOAD PROFILE <span>↓</span></button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
